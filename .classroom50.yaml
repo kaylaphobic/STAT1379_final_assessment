@@ -1,0 +1,7 @@
+schema: "classroom50/repo-config/v1"
+classroom: "mq-stat1379-comp6179-2026s2-project"
+assignment: "project"
+owner:
+  username: "kaylaphobic"
+  id: 314210931
+  accepted_at: "2026-11-15T03:09:01Z"
