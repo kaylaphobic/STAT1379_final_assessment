@@ -1,0 +1,7 @@
+Package: project
+Title: STAT1379 Project
+Version: 0.0.1
+Description: Analysis of height, weight, gender and physical activity.
+License: MIT
+Encoding: UTF-8
+Config/Needs/website: rmarkdown

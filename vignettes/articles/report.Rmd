@@ -1,0 +1,20 @@
+---
+title: "Height, Weight, Gender and Physical Activity"
+author: "Kayla Wilson (47796502)"
+format: pdf
+bibliography: references.bib
+---
+
+# Level attempted: Pass
+
+# Abstract
+
+# Introduction
+
+# Methodology
+
+# Results
+
+# Conclusion
+
+# References
