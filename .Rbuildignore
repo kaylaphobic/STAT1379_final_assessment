@@ -1,1 +1,3 @@
 ^vignettes/articles$
+^.*\.Rproj$
+^\.Rproj\.user$
