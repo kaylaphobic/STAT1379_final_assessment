@@ -1,0 +1,101 @@
+---
+title: "Does Height Explain Weight?"
+subtitle: "Gender, height and weight in 1000 adults"
+author: "Kayla Wilson (47796502)"
+format:
+  revealjs:
+    embed-resources: true
+    slide-number: true
+    theme: simple
+bibliography: references.bib
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(ggplot2)
+dat <- read.csv("project2026.csv")
+dat <- dat[, c("ID", "gender", "height", "weight", "phys")]
+names(dat) <- c("ID", "Gender", "Height", "Weight", "Activity")
+dat$Gender <- factor(dat$Gender)
+
+slope <- function(d) unname(round(coef(lm(Weight ~ Height, data = d))["Height"], 2))
+s_all <- slope(dat)
+s_f   <- slope(subset(dat, Gender == "Female"))
+s_m   <- slope(subset(dat, Gender == "Male"))
+
+m_f  <- mean(dat$Height[dat$Gender == "Female"])
+m_m  <- mean(dat$Height[dat$Gender == "Male"])
+diff <- round(m_m - m_f, 1)
+
+theme_set(theme_minimal(base_size = 18))
+```
+
+## The Question
+
+Taller people tend to weigh more but how much of that is just men being taller than women?
+
+
+**Does height predict weight, and does gender change the story?**
+
+
+Our data is from 1000 adults aged 26-45 with gender, height (cm) and weight (kg) [@project2026].
+
+
+## Height for Each Gender
+
+```{r}
+#| fig-height: 5
+#| fig-align: center
+ggplot(dat, aes(Gender, Height, fill = Gender)) +
+  geom_boxplot(show.legend = FALSE) +
+  labs(x = NULL, y = "Height (cm)")
+```
+
+On average males are about `r diff` cm taller than females.
+
+
+## Relationship Between Height and Weight
+
+```{r}
+#| fig-height: 5
+#| fig-align: center
+ggplot(dat, aes(Height, Weight, colour = Gender)) +
+  geom_point(alpha = 0.35) +
+  geom_smooth(method = "lm", se = FALSE, linewidth = 2) +
+  geom_smooth(aes(group = 1), method = "lm", se = FALSE,
+              colour = "black", linetype = "dashed", linewidth = 0.8) +
+  labs(x = "Height (cm)", y = "Weight (kg)")
+```
+
+Dashed line: all adults\n
+Coloured lines: each gender separately
+
+## Slope
+
+| Group | Extra kg per cm of height |
+|:------|:-------------------------:|
+| All adults | `r s_all` |
+| Females | `r s_f` |
+| Males | `r s_m` |
+
+The slope is about the same for everyone: `r s_all` kg per cm overall, `r s_f` for females and `r s_m` for males.
+
+## Summary
+
+- Taller adults tend to weigh more with `r s_all` kg per extra cm on average overall
+- At the same height men and women weigh about the same on average, however men appear to weigh heavier as they are taller
+- The height-weight relationship is not just a gender effect
+- Limitation: observational data
+
+
+## References
+
+::: {#refs}
+:::
+
+All analysis was done in R [@rcore] with ggplot2 [@wickham2016].
+
