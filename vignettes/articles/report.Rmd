@@ -3,16 +3,18 @@ title: "Height, Weight, Gender and Physical Activity"
 author: "Kayla Wilson (47796502)"
 format: pdf
 bibliography: references.bib
-execute:
-  warning: false
-  message: false
 ---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, out.width="80%", fig.align="center")
+```
 
 # Level attempted: Pass
 
 # Abstract
 This report analyses data on 1000 men and women aged 26-45 to answer three questions: (1) is there a linear relationship between height and weight, (2) is average height the same for males and females, and (3) is there an association between gender and physical activity? This analysis uses simple linear regression, a two-sample $t$-test and a chi-squared test of independence. We found a positive linear relationship between height and weight (about 0.82 kg per cm), males were about 9.8 cm taller than females on average, and there was no evidence of an association between gender and physical activity.
 
+\newpage 
 # Introduction
 Height, weight and physical activity are basic health-related measurements, and understanding how they relate to each other and to gender is a common first step in health data analysis. This report uses a dataset of 1000 adults aged 26-45 with variables for gender, height (cm), weight (kg) and physical activity (None, Moderate, Intense). The three research questions are:
 
@@ -26,7 +28,7 @@ All analyses were done in R [@rcore] and plots were made with ggplot2 [@wickham2
 
 All tests use a 5% significance level.
 
-## Question 1: linear relationship between height and weight
+## Question 1: The Linear Relationship between Height and Weight
 
 We fit the simple linear regression model
 
@@ -40,7 +42,7 @@ t = \frac{\hat\beta_1}{\mathrm{SE}(\hat\beta_1)},
 $$
 which follows a $t_{n-2}$ distribution under $H_0$. The assumptions are linearity, independent errors, constant error variance and normally distributed errors.
 
-## Question 2: average height by gender
+## Question 2: Average Height By Gender
 
 We use a two-sample $t$-test assuming equal variances. The hypotheses are $H_0: \mu_M = \mu_F$ versus $H_1: \mu_M \neq \mu_F$. The test statistic is
 $$
@@ -48,7 +50,7 @@ t = \frac{\bar x_M - \bar x_F}{s_p\sqrt{1/n_M + 1/n_F}},
 $$
 where $s_p$ is the pooled standard deviation. Under $H_0$ it follows a $t_{n_M+n_F-2}$ distribution. The assumptions are independent observations, approximately normal heights within each gender, and equal variances (which we are told we may assume).
 
-## Question 3: gender and physical activity
+## Question 3: Gender and Physical Activity
 
 We use a chi-squared test of independence. The hypotheses are $H_0$: gender and physical activity are independent versus $H_1$: they are associated. The test statistic is
 $$
@@ -56,8 +58,9 @@ $$
 $$
 which approximately follows a $\chi^2_{(r-1)(c-1)}$ distribution under $H_0$, where $r$ and $c$ are the numbers of rows and columns of the table. The assumptions are independent observations and expected counts of at least 5 in each cell.
 
+\newpage
 # Results
-```{r}
+```{r, include=FALSE}
 library(ggplot2)
 data <- read.csv("project2026.csv")
 data <- data[, c("ID", "gender", "height", "weight", "phys")]
@@ -68,7 +71,7 @@ n <- nrow(data)
 ```
 The data contain $n =$ `r n` observations.
 
-## Question 1: height and weight
+## Question 1: Height and Weight
 
 ```{r}
 #| fig-cap: "Weight against height with fitted regression line."
@@ -100,7 +103,8 @@ The estimated slope is $\hat\beta_1 =$ `r round(s$coefficients["Height", "Estima
 
 **Conclusion:** There is strong evidence of a positive linear relationship between height and weight: taller people tend to weigh more, with each extra centimetre of height associated with about `r round(s$coefficients["Height", "Estimate"], 2)` kg more weight on average.
 
-## Question 2: height by gender
+\newpage
+## Question 2: Height by Gender
 
 ```{r}
 means <- aggregate(Height ~ Gender, data,
@@ -132,7 +136,8 @@ The test gives $t =$ `r round(tt$statistic, 2)` on `r tt$parameter` degrees of f
 
 **Conclusion:** There is strong evidence that average height differs between males and females. Males are taller by about `r round(tt$estimate["mean in group Male"] - tt$estimate["mean in group Female"], 1)` cm on average.
 
-## Question 3: gender and physical activity
+\newpage
+## Question 3: Gender and Physical Activity
 
 ```{r}
 tab <- table(Gender = data$Gender, Activity = data$Activity)
@@ -165,6 +170,7 @@ The test gives $\chi^2 =$ `r round(ct$statistic, 2)` on `r ct$parameter` degrees
 # Conclusion
 Height and weight have a clear positive linear relationship: each extra centimetre of height was associated with about `r round(s$coefficients["Height", "Estimate"], 2)` kg more weight, although height explains only about `r round(100 * s$r.squared)`% of the variation in weight. Males were on average about 9.8 cm taller than females, a difference far too large to be due to chance. We found no evidence of an association between gender and physical activity level ($p =$ `r signif(ct$p.value, 3)`). As these data are observational, the results describe associations only, and they apply to adults aged 26--45 like those in the sample.
 
+\newpage
 # References
 ::: {#refs}
 :::
